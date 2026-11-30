@@ -41,7 +41,7 @@
     "@types/react-dom": "^19.2.3",
     "@types/supertest": "^7.2.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.0.5",
     "jsdom": "^27.0.1",
     "pdf-parse": "^2.4.5",
