@@ -1,7 +1,6 @@
 import fsp from 'fs/promises';
 import path from 'path';
-import { writeJsonAtomic } from './store.js';
-import { upsertCandidateRaw } from './scraperCandidatesStore.js';
+import { seedData } from './seed.js';
 
 // Test-only endpoints for Playwright/integration setup. Never registered
 // outside test runs, so they can't be hit in a real deployment.
@@ -27,23 +26,8 @@ export function registerTestHooks(app, { dataDir, candidatesDb, observabilityDb 
 
     app.post('/api/__test__/seed', async (req, res) => {
         const { cvs = [], scrapedJobs = [], jobs = [] } = req.body ?? {};
-        await fsp.mkdir(path.join(dataDir, 'cvs'), { recursive: true });
-        for (const cv of cvs) {
-            await writeJsonAtomic(path.join(dataDir, 'cvs', `${cv.id}.json`), cv);
-        }
-        for (const candidate of scrapedJobs) {
-            upsertCandidateRaw(candidatesDb, candidate);
-        }
-        // Writes Job records directly to disk, bypassing the PATCH /api/jobs/:id path
-        // that normally auto-appends status_change events at `now` — this is the only
-        // way to seed a job with `events` at deliberately spaced timestamps, needed for
-        // the Analyse page's pipeline-funnel duration metrics (see lib/insightsFunnel.ts).
-        if (jobs.length > 0) {
-            await fsp.mkdir(path.join(dataDir, 'jobs'), { recursive: true });
-            for (const job of jobs) {
-                await writeJsonAtomic(path.join(dataDir, 'jobs', `${job.id}.json`), job);
-            }
-        }
-        res.json({ success: true, seeded: { cvs: cvs.length, scrapedJobs: scrapedJobs.length, jobs: jobs.length } });
+        // See server/seed.js for why jobs are written straight to disk.
+        const seeded = await seedData({ dataDir, candidatesDb }, { cvs, scrapedJobs, jobs });
+        res.json({ success: true, seeded: { cvs: seeded.cvs, scrapedJobs: seeded.scrapedJobs, jobs: seeded.jobs } });
     });
 }

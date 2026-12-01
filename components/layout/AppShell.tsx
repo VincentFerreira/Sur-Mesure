@@ -1,7 +1,11 @@
 import React, { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Briefcase, Building2, Layers, BarChart3, Settings, Radar, Activity } from 'lucide-react';
+import { Briefcase, Building2, Layers, BarChart3, Settings, Radar, Activity, FlaskConical } from 'lucide-react';
 import { useScraperStore } from '../../store/scraperStore';
+
+// Set only by `npm run demo` (scripts/demo.js) — deliberately not tied to
+// VITE_ATS_PROVIDER=fake, which e2e runs and the README screenshot script also set.
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === '1';
 
 const NAV_ITEMS = [
   { to: '/jobs', icon: Briefcase, label: 'Jobs' },
@@ -58,8 +62,24 @@ const AppShell: React.FC = () => {
           ))}
         </div>
       </nav>
-      <div className="flex-1 min-w-0 h-full overflow-hidden">
-        <Outlet />
+      <div className="flex-1 min-w-0 h-full overflow-hidden flex flex-col">
+        {DEMO_MODE && (
+          <div
+            data-testid="demo-banner"
+            role="status"
+            className="shrink-0 bg-amber-50 border-b border-amber-200 text-amber-800 text-xs px-4 py-1.5 flex items-center gap-2"
+          >
+            <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              <strong className="font-semibold">Demo mode</strong> — sample data and an offline 🧪 Fake AI provider.
+              Nothing you see was scored by a real model. Run <code className="font-mono">npm start</code> with your own
+              API keys for the real thing.
+            </span>
+          </div>
+        )}
+        <div className="flex-1 min-h-0 overflow-hidden">
+          <Outlet />
+        </div>
       </div>
     </div>
   );

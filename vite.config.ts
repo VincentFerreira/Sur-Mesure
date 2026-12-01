@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       environment: 'node',
-      exclude: ['**/node_modules/**', 'tests/e2e/**'],
+      exclude: ['**/node_modules/**', 'tests/e2e/**', 'tests/media/**'],
       setupFiles: ['./tests/setup/serverTestData.ts'],
       coverage: {
         provider: 'v8',
