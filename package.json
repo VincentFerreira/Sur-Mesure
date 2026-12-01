@@ -1,10 +1,33 @@
 {
-  "name": "latex-cv-builder",
+  "name": "sur-mesure",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "AI job search tool: discover postings, score them against your CV, track applications in a kanban pipeline, and tailor one CV per job.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VincentFerreira/Sur-Mesure.git"
+  },
+  "homepage": "https://github.com/VincentFerreira/Sur-Mesure#readme",
+  "bugs": {
+    "url": "https://github.com/VincentFerreira/Sur-Mesure/issues"
+  },
+  "keywords": [
+    "job-search",
+    "ats",
+    "resume",
+    "cv",
+    "resume-builder",
+    "latex",
+    "kanban",
+    "ai",
+    "gemini",
+    "claude",
+    "react"
+  ],
   "type": "module",
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=23"
   },
   "scripts": {
     "dev": "vite",
@@ -16,7 +39,9 @@
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "demo": "node scripts/demo.js",
+    "media": "playwright test -c playwright.media.config.ts && bash scripts/video-to-gif.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.125.0",
