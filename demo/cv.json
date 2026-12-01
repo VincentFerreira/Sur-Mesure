@@ -1,0 +1,137 @@
+{
+  "currentLanguage": "en",
+  "personalInfo": {
+    "firstName": "Alex",
+    "lastName": "Moreau",
+    "title": {
+      "fr": "Ingénieur Full-Stack Senior",
+      "en": "Senior Full-Stack Engineer"
+    },
+    "availability": {
+      "fr": "Disponible sous 2 mois",
+      "en": "Available in 2 months"
+    },
+    "email": "alex.moreau@example.com",
+    "phone": "+33 6 00 00 00 00",
+    "medium": "medium.com/@alexmoreau",
+    "location": "Lyon, France",
+    "linkedin": "linkedin.com/in/alexmoreau-demo",
+    "github": "github.com/alexmoreau-demo",
+    "photo": null,
+    "summary": {
+      "fr": "Ingénieur full-stack avec 8 ans d'expérience sur des produits SaaS B2B. Spécialiste TypeScript et React côté front, Node.js et PostgreSQL côté back, avec un goût prononcé pour la qualité (tests, CI) et l'expérience développeur.",
+      "en": "Full-stack engineer with 8 years of experience building B2B SaaS products. TypeScript and React on the front end, Node.js and PostgreSQL on the back end, with a strong focus on quality (testing, CI) and developer experience."
+    }
+  },
+  "skills": [
+    {
+      "id": "skill-1",
+      "name": { "fr": "Langages", "en": "Languages" },
+      "items": { "fr": "TypeScript, JavaScript, Python, SQL", "en": "TypeScript, JavaScript, Python, SQL" }
+    },
+    {
+      "id": "skill-2",
+      "name": { "fr": "Front-end", "en": "Front-end" },
+      "items": { "fr": "React, Next.js, Tailwind CSS, Zustand, Vite", "en": "React, Next.js, Tailwind CSS, Zustand, Vite" }
+    },
+    {
+      "id": "skill-3",
+      "name": { "fr": "Back-end & données", "en": "Back-end & data" },
+      "items": { "fr": "Node.js, Express, PostgreSQL, Redis, REST, GraphQL", "en": "Node.js, Express, PostgreSQL, Redis, REST, GraphQL" }
+    },
+    {
+      "id": "skill-4",
+      "name": { "fr": "Qualité & DevOps", "en": "Quality & DevOps" },
+      "items": { "fr": "Vitest, Playwright, GitHub Actions, Docker, AWS", "en": "Vitest, Playwright, GitHub Actions, Docker, AWS" }
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": { "fr": "Ingénieur Full-Stack Senior", "en": "Senior Full-Stack Engineer" },
+      "company": "Ledgerly",
+      "location": "Lyon, France",
+      "startDate": { "fr": "Mars 2021", "en": "March 2021" },
+      "endDate": { "fr": "Aujourd'hui", "en": "Present" },
+      "description": {
+        "fr": [
+          "Refonte du module de facturation (React + Node.js) utilisé par 3 000 entreprises, réduisant les tickets support de 40 %",
+          "Mise en place de la stratégie de tests e2e avec Playwright, passant le taux de régressions en production de 12 à 2 par trimestre",
+          "Encadrement de 3 développeurs et animation des revues d'architecture"
+        ],
+        "en": [
+          "Rebuilt the invoicing module (React + Node.js) used by 3,000 companies, cutting related support tickets by 40%",
+          "Introduced a Playwright end-to-end testing strategy, bringing production regressions down from 12 to 2 per quarter",
+          "Mentored 3 developers and ran the team's architecture reviews"
+        ]
+      },
+      "techStack": "TypeScript, React, Node.js, PostgreSQL, Playwright"
+    },
+    {
+      "id": "exp-2",
+      "role": { "fr": "Développeur Full-Stack", "en": "Full-Stack Developer" },
+      "company": "Mobiquo",
+      "location": "Paris, France",
+      "startDate": { "fr": "Septembre 2018", "en": "September 2018" },
+      "endDate": { "fr": "Février 2021", "en": "February 2021" },
+      "description": {
+        "fr": [
+          "Développement d'une API GraphQL servant 1,2 M de requêtes par jour",
+          "Migration d'une application AngularJS vers React, sans interruption de service"
+        ],
+        "en": [
+          "Built a GraphQL API serving 1.2M requests per day",
+          "Migrated an AngularJS application to React with zero downtime"
+        ]
+      },
+      "techStack": "JavaScript, React, GraphQL, Redis"
+    },
+    {
+      "id": "exp-3",
+      "role": { "fr": "Développeur Web", "en": "Web Developer" },
+      "company": "Atelier Numérique",
+      "location": "Lyon, France",
+      "startDate": { "fr": "Juillet 2016", "en": "July 2016" },
+      "endDate": { "fr": "Août 2018", "en": "August 2018" },
+      "description": {
+        "fr": ["Réalisation de 15 sites et applications pour des PME régionales"],
+        "en": ["Delivered 15 websites and web apps for regional SMBs"]
+      },
+      "techStack": "PHP, JavaScript, MySQL"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "INSA Lyon",
+      "degree": { "fr": "Diplôme d'ingénieur, Informatique", "en": "Master of Engineering, Computer Science" },
+      "location": "Lyon, France",
+      "year": "2016",
+      "description": { "fr": "", "en": "" }
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-1",
+      "title": { "fr": "AWS Certified Developer – Associate", "en": "AWS Certified Developer – Associate" },
+      "issuer": "Amazon Web Services",
+      "year": "2023"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "tiny-feature-flags",
+      "description": {
+        "fr": "Librairie open source de feature flags pour Node.js (800 étoiles GitHub)",
+        "en": "Open-source feature-flag library for Node.js (800 GitHub stars)"
+      },
+      "techStack": "TypeScript, Node.js",
+      "url": "github.com/alexmoreau-demo/tiny-feature-flags"
+    }
+  ],
+  "languages": {
+    "fr": ["Français (langue maternelle)", "Anglais (courant, C1)"],
+    "en": ["French (native)", "English (fluent, C1)"]
+  }
+}

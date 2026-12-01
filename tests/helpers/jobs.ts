@@ -1,4 +1,4 @@
-import { expect, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 import { importJsonFixture } from './cvManager';
 import { API_URL } from './apiUrl';
 
@@ -47,4 +47,17 @@ export async function createJob(page: Page, company: string, title: string, desc
 export async function testHooksAvailable(request: APIRequestContext): Promise<boolean> {
   const res = await request.post(`${API_URL}/api/__test__/seed`, { data: { cvs: [] } });
   return res.ok();
+}
+
+// Our kanban implements real HTML5 drag & drop (draggable + DataTransfer), which
+// Playwright's mouse-based locator.dragTo() does not trigger — Chromium's automation
+// mouse events don't synthesize native dragstart/dragover/drop. Dispatching the drag
+// event sequence manually with a shared DataTransfer handle is the documented way to
+// drive native HTML5 DnD from Playwright.
+export async function dragCardToColumn(page: Page, card: Locator, column: Locator): Promise<void> {
+  const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
+  await card.dispatchEvent('dragstart', { dataTransfer });
+  await column.dispatchEvent('dragover', { dataTransfer });
+  await column.dispatchEvent('drop', { dataTransfer });
+  await card.dispatchEvent('dragend', { dataTransfer });
 }

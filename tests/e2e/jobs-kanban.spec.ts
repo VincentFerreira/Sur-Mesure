@@ -1,18 +1,5 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
-import { createCv, createJob, unique } from '../helpers/jobs';
-
-// Our kanban implements real HTML5 drag & drop (draggable + DataTransfer), which
-// Playwright's mouse-based locator.dragTo() does not trigger — Chromium's automation
-// mouse events don't synthesize native dragstart/dragover/drop. Dispatching the drag
-// event sequence manually with a shared DataTransfer handle is the documented way to
-// drive native HTML5 DnD from Playwright.
-async function dragCardToColumn(page: Page, card: Locator, column: Locator): Promise<void> {
-  const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
-  await card.dispatchEvent('dragstart', { dataTransfer });
-  await column.dispatchEvent('dragover', { dataTransfer });
-  await column.dispatchEvent('drop', { dataTransfer });
-  await card.dispatchEvent('dragend', { dataTransfer });
-}
+import { test, expect } from '@playwright/test';
+import { createCv, createJob, dragCardToColumn, unique } from '../helpers/jobs';
 
 test('T6 - kanban drag applied → interview persists on reload', async ({ page }) => {
   const suffix = unique();
