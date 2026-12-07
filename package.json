@@ -44,7 +44,7 @@
     "media": "playwright test -c playwright.media.config.ts && bash scripts/video-to-gif.sh"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.125.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@google/genai": "^2.23.0",
     "cors": "^2.8.6",
     "date-fns": "^4.4.0",
